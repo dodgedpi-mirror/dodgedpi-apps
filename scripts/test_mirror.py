@@ -1,5 +1,6 @@
 import unittest
 
+import mirror
 from mirror import parse_badging, check_parts, merge_index, unreferenced_tags
 
 DISCORD = "3c39d23cf9367849a5c699395647fe0e5bfea5a1f1f40d8c717ddc70f8bfa113"
@@ -85,6 +86,36 @@ class Badging(unittest.TestCase):
     def test_no_match_is_value_error(self):
         with self.assertRaises(ValueError):
             parse_badging("garbage")
+
+
+
+class PickIcon(unittest.TestCase):
+    def test_highest_bitmap_density_wins(self):
+        b = ("application-icon-160:'res/a.png'\n"
+             "application-icon-480:'res/b.webp'\n"
+             "application-icon-65534:'res/c.xml'\n")
+        self.assertEqual(mirror.pick_icon(b, []), "res/b.webp")
+
+    def test_xml_only_icon_is_none(self):
+        b = "application-icon-480:'res/c.xml'\napplication-icon-65535:'res/c.xml'\n"
+        self.assertIsNone(mirror.pick_icon(b, ["res/x.png"]))
+
+    def test_falls_back_to_launcher_mipmap(self):
+        b = "application-icon-480:'res/c.xml'\n"
+        names = ["res/mipmap-hdpi-v4/ic_launcher.png", "res/mipmap-xxxhdpi-v4/ic_launcher.png",
+                 "res/mipmap-xxxhdpi-v4/ic_launcher_foreground.png"]
+        self.assertEqual(mirror.pick_icon(b, names), "res/mipmap-xxxhdpi-v4/ic_launcher.png")
+
+
+class WithIcons(unittest.TestCase):
+    def test_sets_and_keeps_icon_urls(self):
+        idx = {"apps": [{"package": "com.discord", "name": "Discord", "abis": {}},
+                        {"package": "com.roblox.client", "name": "Roblox", "abis": {}, "icon": "https://old"}]}
+        new = mirror.with_icons(idx, {"com.discord": "icons/com.discord.png"})
+        self.assertEqual(new["apps"][0]["icon"],
+                         "https://raw.githubusercontent.com/dodgedpi-mirror/dodgedpi-apps/main/icons/com.discord.png")
+        self.assertEqual(new["apps"][1]["icon"], "https://old")  # no new file: the old entry stays
+        self.assertNotIn("icon", idx["apps"][0])  # input untouched
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 REPO = "dodgedpi-mirror/dodgedpi-apps"
@@ -19,6 +20,9 @@ ALLOWED = {
     },
 }
 INDEX = Path("apps.json")
+ICONS = Path("icons")
+MAX_ICON = 256 * 1024
+RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 
 
 # ---- pure part ----
@@ -56,6 +60,27 @@ def merge_index(old, fresh):
     return new, changed
 
 
+def pick_icon(badging, zip_names):
+    """Best bitmap launcher icon path in the apk (badging first, then ic_launcher mipmaps), or None (XML-only)."""
+    bitmaps = [(int(d), p) for d, p in re.findall(r"application-icon-(\d+):'([^']+)'", badging)
+               if p.endswith((".png", ".webp"))]
+    if bitmaps:
+        return max(bitmaps)[1]
+    order = ["m", "h", "xh", "xxh", "xxxh"]
+    found = [(order.index(m.group(1)), n) for n in zip_names
+             if (m := re.match(r"^res/mipmap-(m|h|xh|xxh|xxxh)dpi(-v\d+)?/ic_launcher\.(png|webp)$", n))]
+    return max(found)[1] if found else None
+
+
+def with_icons(index, icon_files):
+    """Copy of index with `icon` set for each package in icon_files (pkg -> relpath); others keep theirs."""
+    new = json.loads(json.dumps(index))
+    for app in new["apps"]:
+        if app["package"] in icon_files:
+            app["icon"] = RAW + icon_files[app["package"]]
+    return new
+
+
 def unreferenced_tags(index_refs, tags):
     return [t for t in tags if re.match(r"^(discord|roblox)-", t) and t not in index_refs]
 
@@ -84,7 +109,7 @@ def part_info(apk):
     badging = run(tool("aapt2"), "dump", "badging", str(apk)).stdout
     package, code, name = parse_badging(badging)
     return dict(
-        package=package, version_code=code, version_name=name,
+        package=package, version_code=code, version_name=name, badging=badging,
         certs={c.lower() for line in certs.splitlines() if "Source Stamp" not in line
                for c in re.findall(r"certificate SHA-256 digest: ([0-9a-fA-F]{64})", line)},
     )
@@ -102,12 +127,39 @@ def download(pkg, profile, tmp):
     return parts
 
 
+def save_icon(pkg, base, badging):
+    """Write icons/<pkg>.<ext> from base.apk if a bitmap icon fits. Never fails the job."""
+    try:
+        with zipfile.ZipFile(base) as z:
+            member = pick_icon(badging, z.namelist())
+            if member is None:
+                print(f"{pkg}: no bitmap icon in base.apk")
+                return
+            data = z.read(member)
+        if len(data) > MAX_ICON:
+            print(f"{pkg}: icon too large ({len(data)} bytes)")
+            return
+        ICONS.mkdir(exist_ok=True)
+        dest = ICONS / f"{pkg}{Path(member).suffix}"
+        for old in ICONS.glob(f"{pkg}.*"):
+            if old != dest:
+                old.unlink()
+        dest.write_bytes(data)
+        print(f"{pkg}: icon {dest.name} from {member} ({len(data)} bytes)")
+    except (KeyError, zipfile.BadZipFile, OSError) as e:
+        print(f"{pkg}: icon skipped ({type(e).__name__})")
+
+
 def fetch(pkg, abi, old_code):
     """Download + verify + release one build. Returns the apps.json build, or None if unchanged."""
     short = APPS[pkg][0]
     with tempfile.TemporaryDirectory() as t:
         parts = download(pkg, ABIS[abi], Path(t))
-        code, name = check_parts(pkg, [part_info(p) for p in parts], ALLOWED)
+        infos = [part_info(p) for p in parts]
+        code, name = check_parts(pkg, infos, ALLOWED)
+        for part, i in zip(parts, infos):
+            if part.name == "base.apk":
+                save_icon(pkg, part, i["badging"])
         if code == old_code:
             return None
         tag = f"{short}-{abi}-{code}"
@@ -137,10 +189,12 @@ def main():
                 print(f"{pkg} {abi}: FAILED ({type(e).__name__}"
                       f"{': ' + str(e) if isinstance(e, ValueError) else ''})")
     new, changed = merge_index(old, fresh)
-    if changed:
+    icon_files = {p.stem: p.as_posix() for p in ICONS.glob("*.*") if p.stem in APPS} if ICONS.is_dir() else {}
+    new = with_icons(new, icon_files)
+    if changed or new != old or (ICONS.is_dir() and run("git", "status", "--porcelain", "icons").stdout.strip()):
         INDEX.write_text(json.dumps(new, indent=2) + "\n", "utf-8", newline="\n")
         bot = ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
-        run("git", "add", "apps.json")
+        run("git", "add", "apps.json", *(["icons"] if ICONS.is_dir() else []))
         run("git", *bot, "commit", "-m", "chore: update mirrored apps")
         run("git", "push", "origin", "HEAD:main")
     refs = {f"{APPS[a['package']][0]}-{abi}-{b['versionCode']}" for a in new["apps"] for abi, b in a["abis"].items()}
