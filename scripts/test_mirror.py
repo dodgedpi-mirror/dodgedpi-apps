@@ -1,6 +1,6 @@
 import unittest
 
-from mirror import check_parts, merge_index, unreferenced_tags
+from mirror import parse_badging, check_parts, merge_index, unreferenced_tags
 
 DISCORD = "3c39d23cf9367849a5c699395647fe0e5bfea5a1f1f40d8c717ddc70f8bfa113"
 ROBLOX1 = "2bebd189e8d3106401347056c93d045b61e20e22d0c3cbed85474aeb00a3d12a"
@@ -75,6 +75,16 @@ class Tags(unittest.TestCase):
             unreferenced_tags({"discord-arm64-v8a-356011"},
                               ["discord-arm64-v8a-356000", "discord-arm64-v8a-356011", "v1"]),
             ["discord-arm64-v8a-356000"])
+
+
+class Badging(unittest.TestCase):
+    def test_parses(self):
+        self.assertEqual(parse_badging("package: name='a.b' versionCode='5' versionName='1.2' x='y'"), ("a.b", 5, "1.2"))
+        self.assertEqual(parse_badging("package: name='a.b' versionCode='5'"), ("a.b", 5, ""))
+
+    def test_no_match_is_value_error(self):
+        with self.assertRaises(ValueError):
+            parse_badging("garbage")
 
 
 if __name__ == "__main__":

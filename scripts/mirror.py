@@ -72,12 +72,19 @@ def tool(name):
     return str(newest / name)
 
 
+def parse_badging(text):
+    m = re.search(r"package: name='([^']*)' versionCode='(\d+)'(?: versionName='([^']*)')?", text)
+    if not m:
+        raise ValueError("no package line in badging")
+    return m.group(1), int(m.group(2)), m.group(3) or ""
+
+
 def part_info(apk):
     certs = run(tool("apksigner"), "verify", "--print-certs", str(apk)).stdout
     badging = run(tool("aapt2"), "dump", "badging", str(apk)).stdout
-    m = re.search(r"package: name='([^']*)' versionCode='(\d+)'(?: versionName='([^']*)')?", badging)
+    package, code, name = parse_badging(badging)
     return dict(
-        package=m.group(1), version_code=int(m.group(2)), version_name=m.group(3) or "",
+        package=package, version_code=code, version_name=name,
         certs={c.lower() for line in certs.splitlines() if "Source Stamp" not in line
                for c in re.findall(r"certificate SHA-256 digest: ([0-9a-fA-F]{64})", line)},
     )

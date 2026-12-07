@@ -17,7 +17,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download 1.1.0 -R EFForg/apkeep -p apkeep-x86_64-unknown-linux-gnu
-          install -m755 apkeep-x86_64-unknown-linux-gnu /usr/local/bin/apkeep
+          sudo install -m755 apkeep-x86_64-unknown-linux-gnu /usr/local/bin/apkeep
       - name: Mirror
         env:
           PLAY_EMAIL: ${{ secrets.PLAY_EMAIL }}
