@@ -118,7 +118,8 @@
             }
           ]
         }
-      }
+      },
+      "icon": "https://raw.githubusercontent.com/dodgedpi-mirror/dodgedpi-apps/main/icons/com.roblox.client.png"
     }
   ]
 }
