@@ -111,9 +111,9 @@ class WithIcons(unittest.TestCase):
     def test_sets_and_keeps_icon_urls(self):
         idx = {"apps": [{"package": "com.discord", "name": "Discord", "abis": {}},
                         {"package": "com.roblox.client", "name": "Roblox", "abis": {}, "icon": "https://old"}]}
-        new = mirror.with_icons(idx, {"com.discord": "icons/com.discord.png"})
+        new = mirror.with_icons(idx, {"com.discord": ("icons/com.discord.png", "0123456789ab")})
         self.assertEqual(new["apps"][0]["icon"],
-                         "https://raw.githubusercontent.com/dodgedpi-mirror/dodgedpi-apps/main/icons/com.discord.png")
+                         "https://raw.githubusercontent.com/dodgedpi-mirror/dodgedpi-apps/main/icons/com.discord.png?v=0123456789ab")
         self.assertEqual(new["apps"][1]["icon"], "https://old")  # no new file: the old entry stays
         self.assertNotIn("icon", idx["apps"][0])  # input untouched
 

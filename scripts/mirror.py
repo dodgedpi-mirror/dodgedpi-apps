@@ -73,11 +73,12 @@ def pick_icon(badging, zip_names):
 
 
 def with_icons(index, icon_files):
-    """Copy of index with `icon` set for each package in icon_files (pkg -> relpath); others keep theirs."""
+    """Copy of index with `icon` set for each package in icon_files (pkg -> (relpath, 12-hex content hash)); others keep theirs."""
     new = json.loads(json.dumps(index))
     for app in new["apps"]:
         if app["package"] in icon_files:
-            app["icon"] = RAW + icon_files[app["package"]]
+            rel, digest = icon_files[app["package"]]
+            app["icon"] = f"{RAW}{rel}?v={digest}"  # the app caches by URL: a new logo needs a new URL
     return new
 
 
@@ -146,7 +147,7 @@ def save_icon(pkg, base, badging):
                 old.unlink()
         dest.write_bytes(data)
         print(f"{pkg}: icon {dest.name} from {member} ({len(data)} bytes)")
-    except (KeyError, zipfile.BadZipFile, OSError) as e:
+    except Exception as e:  # zlib.error, NotImplementedError, RuntimeError...: a logo must never abort the run
         print(f"{pkg}: icon skipped ({type(e).__name__})")
 
 
@@ -189,7 +190,7 @@ def main():
                 print(f"{pkg} {abi}: FAILED ({type(e).__name__}"
                       f"{': ' + str(e) if isinstance(e, ValueError) else ''})")
     new, changed = merge_index(old, fresh)
-    icon_files = {p.stem: p.as_posix() for p in ICONS.glob("*.*") if p.stem in APPS} if ICONS.is_dir() else {}
+    icon_files = {p.stem: (p.as_posix(), hashlib.sha256(p.read_bytes()).hexdigest()[:12]) for p in ICONS.glob("*.*") if p.stem in APPS} if ICONS.is_dir() else {}
     new = with_icons(new, icon_files)
     if changed or new != old or (ICONS.is_dir() and run("git", "status", "--porcelain", "icons").stdout.strip()):
         INDEX.write_text(json.dumps(new, indent=2) + "\n", "utf-8", newline="\n")
