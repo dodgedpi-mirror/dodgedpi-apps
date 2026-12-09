@@ -5,74 +5,74 @@
       "name": "Discord",
       "abis": {
         "arm64-v8a": {
-          "versionCode": 356011,
-          "versionName": "356.11 - Stable",
+          "versionCode": 357013,
+          "versionName": "357.13 - Stable",
           "parts": [
             {
               "name": "base.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-356011/base.apk",
-              "sha256": "61b7a5d154e912ca853c7a6d872408e28ca4ba4d243ba8aeb5fa8826af02e853",
-              "size": 93380295
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357013/base.apk",
+              "sha256": "bef711eaac05540b84a2b9463f74dd410a10948ea9020d1a7f5f63d545f11d67",
+              "size": 81943886
             },
             {
               "name": "config.arm64_v8a.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-356011/config.arm64_v8a.apk",
-              "sha256": "bf8489566acc0e90f9efb7ab46b6f4ffa1e95fe8e6a8dfea0992279664bfe0a5",
-              "size": 168623956
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357013/config.arm64_v8a.apk",
+              "sha256": "b2ef8bccd760f04052f14ecd67a0399e2e60b7ec8fda9e24965fb7ad656a36f1",
+              "size": 162414420
             },
             {
               "name": "config.es.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-356011/config.es.apk",
-              "sha256": "39615fabf8318785d6f8ba1924daa03c2ab60c9a8d99dd775dc7e3a6014ffce7",
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357013/config.es.apk",
+              "sha256": "45432c0452cb0540f82a812ac034014667f1267c0502281adbc96e59ed764754",
               "size": 37273
             },
             {
               "name": "config.tr.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-356011/config.tr.apk",
-              "sha256": "5c14ddbba202a3b68e8f7bb480225e9205b64d83c18071fc7753877b0ff3dc47",
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357013/config.tr.apk",
+              "sha256": "d55a0181f29b4099434373714cdfb644f881877f9007118571192d060496e95e",
               "size": 24985
             },
             {
               "name": "config.xxhdpi.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-356011/config.xxhdpi.apk",
-              "sha256": "5a5cd8de91fad122910bbbdc6a207d04ce152bf737d010df6ee025c72e8c8e35",
-              "size": 10947827
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357013/config.xxhdpi.apk",
+              "sha256": "3696f186aebf695d89e49e52e24cf838607152445b321118ca5a42a102d845ae",
+              "size": 9757867
             }
           ]
         },
         "armeabi-v7a": {
-          "versionCode": 356011,
-          "versionName": "356.11 - Stable",
+          "versionCode": 357013,
+          "versionName": "357.13 - Stable",
           "parts": [
             {
               "name": "base.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-356011/base.apk",
-              "sha256": "61b7a5d154e912ca853c7a6d872408e28ca4ba4d243ba8aeb5fa8826af02e853",
-              "size": 93380295
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357013/base.apk",
+              "sha256": "bef711eaac05540b84a2b9463f74dd410a10948ea9020d1a7f5f63d545f11d67",
+              "size": 81943886
             },
             {
               "name": "config.armeabi_v7a.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-356011/config.armeabi_v7a.apk",
-              "sha256": "9fc842b3d51cbe155c9ae157163c274c1d6406faf40e25edb2608500c404a403",
-              "size": 113463214
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357013/config.armeabi_v7a.apk",
+              "sha256": "664ef50370d2e270bfb803302516cc7a85939f4bb699c09a8caf04fde8d0f820",
+              "size": 110006190
             },
             {
               "name": "config.es.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-356011/config.es.apk",
-              "sha256": "39615fabf8318785d6f8ba1924daa03c2ab60c9a8d99dd775dc7e3a6014ffce7",
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357013/config.es.apk",
+              "sha256": "45432c0452cb0540f82a812ac034014667f1267c0502281adbc96e59ed764754",
               "size": 37273
             },
             {
               "name": "config.tr.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-356011/config.tr.apk",
-              "sha256": "5c14ddbba202a3b68e8f7bb480225e9205b64d83c18071fc7753877b0ff3dc47",
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357013/config.tr.apk",
+              "sha256": "d55a0181f29b4099434373714cdfb644f881877f9007118571192d060496e95e",
               "size": 24985
             },
             {
               "name": "config.xhdpi.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-356011/config.xhdpi.apk",
-              "sha256": "4f2a9a686e33b6b12819eceb6daf1ae82144c4cfdd4d0c288762d9b6c010f965",
-              "size": 7067686
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357013/config.xhdpi.apk",
+              "sha256": "be4a86c93eb35c5acfaf0427396dd54b3fe2d1282feb7c641319c1c73d0fab49",
+              "size": 6352872
             }
           ]
         }
