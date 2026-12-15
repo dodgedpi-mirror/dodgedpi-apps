@@ -5,74 +5,62 @@
       "name": "Discord",
       "abis": {
         "arm64-v8a": {
-          "versionCode": 357017,
-          "versionName": "357.17 - Stable",
+          "versionCode": 358015,
+          "versionName": "358.15 - Stable",
           "parts": [
             {
               "name": "base.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357017/base.apk",
-              "sha256": "04f3ed73542e608ecaa5f65f7281da5a70e0808e94c97f920d7cefbee51c395a",
-              "size": 81947982
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-358015/base.apk",
+              "sha256": "3a69007165f2c48235411637ce6665908cd214ad8b76e335aff06e604ca722af",
+              "size": 82880501
             },
             {
               "name": "config.arm64_v8a.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357017/config.arm64_v8a.apk",
-              "sha256": "9f42822acbacf1de0a1bf3e003477160cd16656ce6ba822f27cc74271993c334",
-              "size": 162414420
-            },
-            {
-              "name": "config.es.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357017/config.es.apk",
-              "sha256": "e7e040d7f576a2df5df1b35b164ffcceffcce6b4433bb4a0f47166526cf9ac27",
-              "size": 37273
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-358015/config.arm64_v8a.apk",
+              "sha256": "f231673c1503640a7b4f23af3c77e32c7361f546b6e8fb7826b130d6ceca7e8b",
+              "size": 157056921
             },
             {
               "name": "config.tr.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357017/config.tr.apk",
-              "sha256": "1f4698d433788ed38734a240e50de5ffaa48328b338d27abc2f660f17e1f89a3",
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-358015/config.tr.apk",
+              "sha256": "13bd5482b36151e9b951b9b41030ee1c7e43395da0df53b32844bf064bc37005",
               "size": 24985
             },
             {
               "name": "config.xxhdpi.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-357017/config.xxhdpi.apk",
-              "sha256": "a4214d925a9e5749a4960c029eed22286993a1cf7ddc8de8513cad3391459929",
-              "size": 9757867
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-arm64-v8a-358015/config.xxhdpi.apk",
+              "sha256": "cb8e211a266ceff31be760f362ba7b7a7c70c879b734fbb022901dfb66c5f3ce",
+              "size": 6551226
             }
           ]
         },
         "armeabi-v7a": {
-          "versionCode": 357017,
-          "versionName": "357.17 - Stable",
+          "versionCode": 358015,
+          "versionName": "358.15 - Stable",
           "parts": [
             {
               "name": "base.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357017/base.apk",
-              "sha256": "04f3ed73542e608ecaa5f65f7281da5a70e0808e94c97f920d7cefbee51c395a",
-              "size": 81947982
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-358015/base.apk",
+              "sha256": "3a69007165f2c48235411637ce6665908cd214ad8b76e335aff06e604ca722af",
+              "size": 82880501
             },
             {
               "name": "config.armeabi_v7a.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357017/config.armeabi_v7a.apk",
-              "sha256": "b6a9fc171475c8866e5d4b72e081109514a82e05a38fd3bbd5240cdad925bf6c",
-              "size": 110006190
-            },
-            {
-              "name": "config.es.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357017/config.es.apk",
-              "sha256": "e7e040d7f576a2df5df1b35b164ffcceffcce6b4433bb4a0f47166526cf9ac27",
-              "size": 37273
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-358015/config.armeabi_v7a.apk",
+              "sha256": "6cc6e016b7cb0c6a29eafe2875228e7f39d8d8e9e03bcec74c95e16b615bf48b",
+              "size": 116379637
             },
             {
               "name": "config.tr.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357017/config.tr.apk",
-              "sha256": "1f4698d433788ed38734a240e50de5ffaa48328b338d27abc2f660f17e1f89a3",
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-358015/config.tr.apk",
+              "sha256": "13bd5482b36151e9b951b9b41030ee1c7e43395da0df53b32844bf064bc37005",
               "size": 24985
             },
             {
               "name": "config.xhdpi.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-357017/config.xhdpi.apk",
-              "sha256": "bf55f6bc4e93c4670f01eab2cbd9e7ce54239d060a01a701840feb244365a82d",
-              "size": 6352872
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/discord-armeabi-v7a-358015/config.xhdpi.apk",
+              "sha256": "90bd5cdf1e1feb89813582444e57cd5a9a7028a49beac20b437c9a61b3207f83",
+              "size": 4506164
             }
           ]
         }
@@ -83,38 +71,38 @@
       "name": "Roblox",
       "abis": {
         "arm64-v8a": {
-          "versionCode": 24086,
-          "versionName": "2.749.1427",
+          "versionCode": 25104,
+          "versionName": "2.750.2046",
           "parts": [
             {
               "name": "base.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-arm64-v8a-24086/base.apk",
-              "sha256": "8c1fe30447e43546ae50c2991d6afaeafdf504606b997347688bd87ee7214043",
-              "size": 107354286
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-arm64-v8a-25104/base.apk",
+              "sha256": "e846f04642a3f5dfd5d386425b644bf5845d11d13eba3cc4886a7396af71d115",
+              "size": 103210402
             },
             {
               "name": "config.arm64_v8a.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-arm64-v8a-24086/config.arm64_v8a.apk",
-              "sha256": "2323184f029bda0dbeda188171723fc6015765d4991204e4306b2c925af3d820",
-              "size": 50504690
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-arm64-v8a-25104/config.arm64_v8a.apk",
+              "sha256": "4ff0fa5d726200517ad8519fe141015014ef85d3477a198bcf0b7b8f327a4dea",
+              "size": 51442674
             }
           ]
         },
         "armeabi-v7a": {
-          "versionCode": 24086,
-          "versionName": "2.749.1427",
+          "versionCode": 25104,
+          "versionName": "2.750.2046",
           "parts": [
             {
               "name": "base.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-armeabi-v7a-24086/base.apk",
-              "sha256": "8c1fe30447e43546ae50c2991d6afaeafdf504606b997347688bd87ee7214043",
-              "size": 107354286
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-armeabi-v7a-25104/base.apk",
+              "sha256": "e846f04642a3f5dfd5d386425b644bf5845d11d13eba3cc4886a7396af71d115",
+              "size": 103210402
             },
             {
               "name": "config.armeabi_v7a.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-armeabi-v7a-24086/config.armeabi_v7a.apk",
-              "sha256": "6000512f2269e165fa35634fa9665ef09ce757489fe472c14bf444b32b12af83",
-              "size": 43209730
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-armeabi-v7a-25104/config.armeabi_v7a.apk",
+              "sha256": "51dd004b732bb0621c02ff24bf0a03ee0346d73e9eefdd7d8e229e65e8fa6838",
+              "size": 44049410
             }
           ]
         }
