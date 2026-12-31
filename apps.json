@@ -83,38 +83,38 @@
       "name": "Roblox",
       "abis": {
         "arm64-v8a": {
-          "versionCode": 25104,
-          "versionName": "2.750.2046",
+          "versionCode": 27600,
+          "versionName": "2.751.1608",
           "parts": [
             {
               "name": "base.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-arm64-v8a-25104/base.apk",
-              "sha256": "e846f04642a3f5dfd5d386425b644bf5845d11d13eba3cc4886a7396af71d115",
-              "size": 103210402
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-arm64-v8a-27600/base.apk",
+              "sha256": "e27b32822a81504af7df66906a1b60b20181ee4ece0ca6d62d2401e6f610262a",
+              "size": 85111392
             },
             {
               "name": "config.arm64_v8a.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-arm64-v8a-25104/config.arm64_v8a.apk",
-              "sha256": "4ff0fa5d726200517ad8519fe141015014ef85d3477a198bcf0b7b8f327a4dea",
-              "size": 51442674
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-arm64-v8a-27600/config.arm64_v8a.apk",
+              "sha256": "392af002ccae43d8403d8726cb5b38998cc64d4dd251aa6b236de9c4d12b2e4e",
+              "size": 51975154
             }
           ]
         },
         "armeabi-v7a": {
-          "versionCode": 25104,
-          "versionName": "2.750.2046",
+          "versionCode": 27600,
+          "versionName": "2.751.1608",
           "parts": [
             {
               "name": "base.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-armeabi-v7a-25104/base.apk",
-              "sha256": "e846f04642a3f5dfd5d386425b644bf5845d11d13eba3cc4886a7396af71d115",
-              "size": 103210402
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-armeabi-v7a-27600/base.apk",
+              "sha256": "e27b32822a81504af7df66906a1b60b20181ee4ece0ca6d62d2401e6f610262a",
+              "size": 85111392
             },
             {
               "name": "config.armeabi_v7a.apk",
-              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-armeabi-v7a-25104/config.armeabi_v7a.apk",
-              "sha256": "51dd004b732bb0621c02ff24bf0a03ee0346d73e9eefdd7d8e229e65e8fa6838",
-              "size": 44049410
+              "url": "https://github.com/dodgedpi-mirror/dodgedpi-apps/releases/download/roblox-armeabi-v7a-27600/config.armeabi_v7a.apk",
+              "sha256": "4c94752cd4f481f98322a272a117a6d5f26a7285130fdcd8ca900ef12273ab3a",
+              "size": 46404610
             }
           ]
         }
